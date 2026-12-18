@@ -66,7 +66,7 @@ export function CircuitSection() {
                   className="object-cover object-center"
                   priority={false}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-kib-black/50 via-transparent to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent" />
                 <p className="absolute right-0 bottom-0 left-0 p-5 text-sm font-semibold text-white sm:text-base">
                   Circuito Vasco Sameiro · Braga
                 </p>

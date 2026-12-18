@@ -49,11 +49,7 @@ interface CardProps {
 export function Card({ children, className = "", hover = true }: CardProps) {
   return (
     <div
-      className={`rounded-2xl border border-white/10 bg-kib-card p-6 ${
-        hover
-          ? "transition-all duration-300 hover:-translate-y-1 hover:border-kib-red/40 hover:shadow-xl hover:shadow-kib-red/5"
-          : ""
-      } ${className}`}
+      className={`kib-panel rounded-2xl p-6 ${hover ? "kib-panel-hover" : ""} ${className}`}
     >
       {children}
     </div>

@@ -2,7 +2,10 @@ import { describe, expect, it } from "vitest";
 import jsQR from "jsqr";
 import { PNG } from "pngjs";
 import { voucherPublicUrl } from "./codes";
-import { buildVoucherPdf, buildVoucherQrPng } from "./pdf";
+import { buildVoucherPdf, buildVoucherQrPng, pdfOmitsCustomerPrice } from "./pdf";
+import { writeVoucherPreviews } from "./render-preview";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
 function decodePngQr(png: Buffer): string | null {
   const image = PNG.sync.read(png);
@@ -41,5 +44,24 @@ describe("QR Code dos PDFs", () => {
     const { payload, png } = await buildVoucherQrPng("KIB-5K74Y39D");
     expect(payload).toBe("https://kib.pt/v/KIB-5K74Y39D");
     expect(decodePngQr(png)).toBe(payload);
+  });
+
+  it("não inclui o preço no PDF enviado ao cliente", async () => {
+    const pdf = await buildVoucherPdf({
+      code: "KIB-5K74Y39D",
+      kart_type: "390cc",
+      duration_minutes: 20,
+      price_eur: 45,
+      purchaser_name: "Ana",
+      recipient_name: "Miguel",
+    });
+    expect(pdfOmitsCustomerPrice(pdf)).toBe(true);
+    expect(pdf.toString("latin1")).not.toMatch(/Pre[cç]o/i);
+  });
+
+  it("gera previews de teste com durações e nomes diferentes", async () => {
+    const dir = await writeVoucherPreviews();
+    const preview = readFileSync(path.join(dir, "KIB-5K74Y39D.png"));
+    expect(decodePngQr(preview)).toBe("https://kib.pt/v/KIB-5K74Y39D");
   });
 });

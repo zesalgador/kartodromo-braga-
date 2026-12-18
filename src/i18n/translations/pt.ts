@@ -34,7 +34,7 @@ export const pt: Translations = {
     contacts: "Contactos",
     pricing: "Ver Preçário",
     vouchers: "Vouchers",
-    privateTrackRental: "Aluguer de pista privado",
+    privateTrackRental: "Corridas de Grupo",
     imageAlt:
       "Corrida de karts no Kartódromo Internacional de Braga com arco Rotax Racing",
   },

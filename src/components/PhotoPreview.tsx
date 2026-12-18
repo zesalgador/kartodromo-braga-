@@ -28,14 +28,14 @@ export function PhotoPreview() {
             return (
               <div
                 key={image.src}
-                className={`group relative overflow-hidden rounded-2xl border border-white/10 ${
-                  isFeatured ? "md:col-span-2 md:row-span-2" : ""
+                className={`group relative overflow-hidden rounded-2xl border border-kib-red/25 ${
+                  isFeatured ? "md:col-span-2 md:row-span-2 md:min-h-full" : ""
                 }`}
               >
                 <div
-                  className={`relative w-full overflow-hidden bg-kib-black ${
+                  className={`relative w-full overflow-hidden bg-kib-dark ${
                     isFeatured
-                      ? "aspect-[16/9] md:aspect-auto md:min-h-[360px]"
+                      ? "aspect-[4/3] md:absolute md:inset-0 md:aspect-auto md:h-full"
                       : "aspect-[4/3]"
                   }`}
                 >
@@ -43,10 +43,12 @@ export function PhotoPreview() {
                     src={image.src}
                     alt={image.alt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+                    sizes={isFeatured ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
+                    className={`object-cover transition-transform duration-500 group-hover:scale-[1.02] ${
+                      isFeatured ? "object-[center_42%]" : "object-center"
+                    }`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-kib-black/90 via-kib-black/10 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
                   <div className="absolute right-0 bottom-0 left-0 p-5">
                     <p className="font-bold text-white">{image.title}</p>
                     <p className="mt-1 text-sm text-kib-muted">{image.caption}</p>
@@ -111,7 +113,7 @@ export function QuickAccess() {
               <a
                 key={link.href}
                 href={link.href}
-                className="group rounded-2xl border border-white/10 bg-kib-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-kib-red/40 hover:shadow-xl hover:shadow-kib-red/5"
+                className="kib-panel kib-panel-hover group rounded-2xl p-8"
               >
                 <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-kib-red/10 transition-colors group-hover:bg-kib-red/20">
                   <Icon className="h-7 w-7 text-kib-red" />

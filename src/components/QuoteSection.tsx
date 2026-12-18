@@ -204,14 +204,14 @@ export function QuoteSection() {
                     : "object-cover"
                 }`}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-kib-black/70 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/60 to-transparent" />
               <p className="absolute right-0 bottom-0 left-0 p-4 text-sm font-semibold text-white">
                 {selectedSpace.label}
               </p>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-kib-card p-6 sm:p-8 lg:col-span-3">
+          <div className="kib-panel rounded-2xl p-6 sm:p-8 lg:col-span-3">
             {status === "success" ? (
               <div className="flex flex-col items-center justify-center py-12 text-center">
                 <CheckCircle2 className="mb-4 h-16 w-16 text-kib-red" />

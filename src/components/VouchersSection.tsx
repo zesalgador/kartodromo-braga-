@@ -74,7 +74,7 @@ export function VouchersSection() {
             {t.vouchers.items.map((item, index) => (
               <article
                 key={item.title}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-kib-card shadow-xl shadow-black/30"
+                className="kib-panel overflow-hidden rounded-2xl"
               >
                 <div className="relative aspect-[16/10] w-full bg-kib-black">
                   <Image

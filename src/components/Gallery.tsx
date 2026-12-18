@@ -42,7 +42,7 @@ export function Gallery() {
                     }
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-kib-black/90 via-kib-black/10 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
                   <div className="absolute right-0 bottom-0 left-0 p-5">
                     <p className="text-sm font-bold text-white">{image.title}</p>
                     <p className="mt-1 text-xs text-kib-muted">{image.caption}</p>
