@@ -28,9 +28,9 @@ export function Hero() {
           sizes="100vw"
           className="object-cover object-[center_40%]"
         />
-        <div className="absolute inset-0 bg-kib-black/15" />
-        <div className="absolute inset-0 bg-gradient-to-r from-kib-black/70 via-kib-black/28 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-t from-kib-black/35 via-transparent to-kib-black/10" />
+        <div className="absolute inset-0 bg-kib-black/[0.0375]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#181818bf,rgba(24,24,24,0.34)_48%,transparent_86%)]" />
+        <div className="absolute inset-0 opacity-55 bg-gradient-to-t from-kib-black/35 via-transparent to-kib-black/10" />
       </div>
 
       <div className="absolute inset-0 racing-grid opacity-15" />

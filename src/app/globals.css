@@ -65,6 +65,24 @@ body {
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
 }
 
+.kib-quick-card {
+  border: 1px solid #db464660;
+  background: linear-gradient(135deg, #a329292f, transparent 58%), #2b2c2d;
+  box-shadow: 0 6px 16px #0002;
+  transition: transform 300ms ease, border-color 300ms ease;
+}
+
+.kib-quick-card:hover,
+.kib-quick-card:focus-visible {
+  border-color: #ed4444;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .kib-quick-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
 .racing-line {
   height: 4px;
   background: linear-gradient(

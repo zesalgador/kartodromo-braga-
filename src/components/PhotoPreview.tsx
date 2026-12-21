@@ -13,7 +13,7 @@ export function PhotoPreview() {
   const previewImages = galleryImages.slice(0, 3);
 
   return (
-    <section className="relative bg-kib-dark py-20 sm:py-28">
+    <section className="relative bg-[#222324] py-20 sm:py-28">
       <div className="absolute inset-0 racing-grid opacity-20" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle
@@ -28,12 +28,12 @@ export function PhotoPreview() {
             return (
               <div
                 key={image.src}
-                className={`group relative overflow-hidden rounded-2xl border border-kib-red/25 ${
-                  isFeatured ? "md:col-span-2 md:row-span-2 md:min-h-full" : ""
+                className={`group relative grid overflow-hidden rounded-2xl border border-[#ce454557] ${
+                  isFeatured ? "md:col-span-2 md:row-span-2" : ""
                 }`}
               >
                 <div
-                  className={`relative w-full overflow-hidden bg-kib-dark ${
+                  className={`relative min-h-0 w-full overflow-hidden bg-kib-dark ${
                     isFeatured
                       ? "aspect-[4/3] md:absolute md:inset-0 md:aspect-auto md:h-full"
                       : "aspect-[4/3]"
@@ -48,10 +48,10 @@ export function PhotoPreview() {
                       isFeatured ? "object-[center_42%]" : "object-center"
                     }`}
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 h-[min(75%,155px)] bg-[linear-gradient(0deg,#101010e8,rgba(16,16,16,0.52)_46%,transparent)]" />
                   <div className="absolute right-0 bottom-0 left-0 p-5">
                     <p className="font-bold text-white">{image.title}</p>
-                    <p className="mt-1 text-sm text-kib-muted">{image.caption}</p>
+                    <p className="mt-1 text-sm text-[#f3f3f3]">{image.caption}</p>
                   </div>
                   <div className="absolute top-0 right-0 left-0 h-1 bg-kib-red opacity-0 transition-opacity group-hover:opacity-100" />
                 </div>
@@ -113,18 +113,18 @@ export function QuickAccess() {
               <a
                 key={link.href}
                 href={link.href}
-                className="kib-panel kib-panel-hover group rounded-2xl p-8"
+                className="kib-quick-card group flex flex-col items-start rounded-2xl p-8"
               >
-                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-kib-red/10 transition-colors group-hover:bg-kib-red/20">
-                  <Icon className="h-7 w-7 text-kib-red" />
+                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl border border-[#fc595947] bg-[#b91c1c38]">
+                  <Icon className="h-7 w-7 text-[#ff6666]" />
                 </div>
                 <h3 className="text-xl font-black uppercase text-white">
                   {link.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-kib-muted">
+                <p className="mt-2 pb-[22px] text-sm leading-relaxed text-[#dedede]">
                   {link.description}
                 </p>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-kib-red">
+                <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-[#ff7979]">
                   {t.quickAccess.explore}
                   <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
