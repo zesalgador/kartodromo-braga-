@@ -9,12 +9,40 @@ import { ButtonElement } from "@/components/ui/Button";
 import { siteConfig } from "@/data/content";
 import { useTranslations } from "@/i18n/LanguageProvider";
 
+// Visible artwork bounds in the original 1024px-wide files, excluding baked-in margins.
 const voucherImages = [
-  "/images/vouchers/voucher-10-minutos.png",
-  "/images/vouchers/voucher-20-minutos.png",
-  "/images/vouchers/voucher-30-minutos.jpg",
-  "/images/vouchers/voucher-pista-reservada.png",
+  { src: "/images/vouchers/voucher-10-minutos.png", height: 464, left: 21, top: 69, width: 982 },
+  { src: "/images/vouchers/voucher-20-minutos.png", height: 471, left: 13, top: 62, width: 996 },
+  { src: "/images/vouchers/voucher-30-minutos.jpg", height: 401, left: 0, top: 70, width: 1024 },
 ];
+
+function VoucherArtwork({ index, alt }: { index: number; alt: string }) {
+  const { src, height, left, top, width } = voucherImages[index];
+
+  return (
+    <div
+      className="relative aspect-[3/1] w-full overflow-hidden"
+      style={{
+        // Continue the footer below the tightly framed 30-minute logo.
+        background: index === 2 ? "linear-gradient(to right, #101010 74.45%, #ffb600 74.45%)" : undefined,
+      }}
+    >
+      <Image
+        src={src}
+        alt={alt}
+        width={1024}
+        height={height}
+        unoptimized
+        className="absolute h-auto max-w-none"
+        style={{
+          width: `${(1024 / width) * 100}%`,
+          left: `${(-left / width) * 100}%`,
+          top: `${(-top / width) * 300}%`,
+        }}
+      />
+    </div>
+  );
+}
 
 export function VouchersSection() {
   const [isOpen, setIsOpen] = useState(false);
@@ -70,21 +98,13 @@ export function VouchersSection() {
           }`}
           aria-hidden={!isOpen}
         >
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {t.vouchers.items.map((item, index) => (
+          <div className="grid gap-6 md:grid-cols-3">
+            {t.vouchers.items.slice(0, voucherImages.length).map((item, index) => (
               <article
                 key={item.title}
                 className="kib-panel overflow-hidden rounded-2xl"
               >
-                <div className="relative aspect-[16/10] w-full bg-kib-black">
-                  <Image
-                    src={voucherImages[index]}
-                    alt={item.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-contain object-center p-3"
-                  />
-                </div>
+                <VoucherArtwork index={index} alt={item.alt} />
                 <div className="border-t border-white/10 px-5 py-4">
                   <h3 className="text-base font-bold text-white sm:text-lg">
                     {item.title}
