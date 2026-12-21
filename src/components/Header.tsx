@@ -110,6 +110,22 @@ export function Header() {
               {link.label}
             </Link>
           ))}
+          <div className="hidden max-md:grid grid-cols-3 gap-2 pt-3">
+            {[
+              ["/#orcamentos", t.hero.quote],
+              ["/#horarios", t.hero.hours],
+              ["/#vouchers", t.hero.vouchers],
+            ].map(([href, label]) => (
+              <a
+                key={href}
+                href={href}
+                onClick={closeMenu}
+                className="flex min-h-12 items-center justify-center rounded-xl bg-kib-card px-1 text-center text-xs font-semibold"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
         </nav>
 
         <div className="space-y-3 border-t border-white/10 px-4 pb-5 pt-3 sm:px-6">

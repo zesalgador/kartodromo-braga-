@@ -27,6 +27,7 @@ export const en: Translations = {
     titleHighlight: "Internacional",
     titleAfter: "de Braga",
     subtitle: "Speed, adrenaline and unique experiences on the track.",
+    mobileSubtitle: "Experience the thrill of racing on a world-class track",
     description:
       "Discover karting in Braga — fun for individuals, groups, families, companies or private events.",
     quote: "Request a Quote",

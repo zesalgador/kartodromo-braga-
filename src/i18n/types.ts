@@ -43,6 +43,7 @@ export interface Translations {
     titleHighlight: string;
     titleAfter: string;
     subtitle: string;
+    mobileSubtitle: string;
     description: string;
     quote: string;
     hours: string;

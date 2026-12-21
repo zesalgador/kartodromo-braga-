@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { Check, Wrench, Target } from "lucide-react";
+import { useState } from "react";
+import { Check, ChevronDown, Wrench, Target } from "lucide-react";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 import { Card } from "@/components/ui/SectionTitle";
 import { Button } from "@/components/ui/Button";
@@ -38,12 +39,28 @@ function KartImage({
   );
 }
 
+function SpecsToggle({ id, label }: { id: string; label: string }) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <button
+      type="button"
+      className="specs-toggle hidden"
+      aria-controls={id}
+      aria-expanded={expanded}
+      onClick={() => setExpanded(!expanded)}
+    >
+      {label}
+      <ChevronDown size={18} aria-hidden />
+    </button>
+  );
+}
+
 export function KartsFleet() {
   const { kartsDetailed, kartsSimple } = useContent();
   const t = useTranslations();
 
   return (
-    <section className="relative bg-kib-black pb-20 pt-28 sm:pb-28 sm:pt-32">
+    <section className="kart-fleet relative bg-kib-black pb-20 pt-28 sm:pb-28 sm:pt-32">
       <div className="absolute inset-0 speed-lines opacity-30" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionTitle title={t.karts.title} subtitle={t.karts.subtitle} />
@@ -73,7 +90,8 @@ export function KartsFleet() {
 
                   <div className="my-8 h-px bg-gradient-to-r from-kib-red/50 via-white/10 to-transparent" />
 
-                  <div className="grid gap-8 sm:grid-cols-2">
+                  <SpecsToggle id={`specs-${kart.id}`} label={t.karts.specsTitle} />
+                  <div id={`specs-${kart.id}`} className="grid gap-8 sm:grid-cols-2">
                     <div>
                       <div className="mb-4 flex items-center gap-2">
                         <Wrench className="h-4 w-4 text-kib-red" />

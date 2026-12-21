@@ -27,6 +27,7 @@ export const pt: Translations = {
     titleHighlight: "Internacional",
     titleAfter: "de Braga",
     subtitle: "Velocidade, adrenalina e experiências únicas em pista.",
+    mobileSubtitle: "Vive a emoção das corridas numa pista de referência",
     description:
       "Descobre o karting em Braga — diversão individual, grupos, famílias, empresas ou eventos privados.",
     quote: "Pedir Orçamento",

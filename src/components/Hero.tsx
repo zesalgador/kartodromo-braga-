@@ -53,10 +53,11 @@ export function Hero() {
           </h1>
 
           <p className="animate-fade-in-up animate-delay-200 mt-6 text-xl font-semibold text-white/90 sm:text-2xl">
-            {t.hero.subtitle}
+            <span className="desktop-subtitle">{t.hero.subtitle}</span>
+            <span className="mobile-subtitle hidden">{t.hero.mobileSubtitle}</span>
           </p>
 
-          <p className="animate-fade-in-up animate-delay-300 mt-4 max-w-xl text-base leading-relaxed text-kib-muted sm:text-lg">
+          <p className="animate-fade-in-up animate-delay-300 hero-description mt-4 max-w-xl text-base leading-relaxed text-kib-muted sm:text-lg">
             {t.hero.description}
           </p>
 

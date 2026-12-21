@@ -21,7 +21,7 @@ export function PhotoPreview() {
           subtitle={t.photoPreview.subtitle}
         />
 
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="photo-strip grid gap-4 md:grid-cols-3">
           {previewImages.map((image, index) => {
             const isFeatured = index === 0;
 
@@ -106,7 +106,7 @@ export function QuickAccess() {
     <section className="relative bg-kib-black py-16 sm:py-20">
       <div className="absolute inset-0 speed-lines opacity-30" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="quick-links grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {links.map((link) => {
             const Icon = link.icon;
             return (
