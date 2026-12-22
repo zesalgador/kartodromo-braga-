@@ -1,0 +1,44 @@
+/* One stationary layer for the public site, beneath content and the opaque hero. */
+body:has(> footer.bg-kib-dark) {
+  isolation: isolate;
+}
+
+footer.bg-kib-dark::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1 0 318 100'%3E%3Cpath fill='%23fff' fill-opacity='.048' fill-rule='evenodd' transform='translate(21 0) skewX(-12)' d='M0 0H36V37L74 0H122L68 49L122 100H72L36 62V100H0ZM127 0H164V100H127ZM174 0H273Q306 0 306 25Q306 42 289 48Q309 53 309 72Q309 100 274 100H174ZM210 23V39H257Q268 39 268 31Q268 23 257 23ZM210 60V77H259Q271 77 271 68Q271 60 259 60Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: min(94%, 108rem, 290vh) auto;
+}
+
+/* Keep the original dark panels behind the watermark. Black sections show
+   the identical body colour. Photographic backgrounds stay opaque. */
+body:has(> footer.bg-kib-dark) main > section.bg-kib-black:not(#inicio),
+main > section:has(.photo-strip),
+main > :is(#horarios, #orcamentos),
+footer.bg-kib-dark {
+  background-color: transparent;
+}
+
+footer.bg-kib-dark {
+  position: relative;
+}
+
+main > section:has(.photo-strip)::before,
+main > :is(#horarios, #orcamentos)::before,
+footer.bg-kib-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-color: var(--color-kib-dark);
+}
+
+main > section:has(.photo-strip)::before {
+  background-color: #222324;
+}
