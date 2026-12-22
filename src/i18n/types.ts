@@ -161,7 +161,12 @@ export interface Translations {
   gallery: {
     title: string;
     subtitle: string;
-    items: { title: string; caption: string; alt: string }[];
+    items: {
+      title: string;
+      caption: string;
+      alt: string;
+      galleryPage?: { title: string; caption: string };
+    }[];
   };
   karts: {
     title: string;

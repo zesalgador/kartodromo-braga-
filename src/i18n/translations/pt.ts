@@ -263,7 +263,11 @@ export const pt: Translations = {
         alt: "Grupo de pilotos na grelha de partida do Kartódromo Internacional de Braga",
       },
       {
-        title: "Largada X30",
+        title: "Arranque de corrida",
+        galleryPage: {
+          title: "Arranque de corrida",
+          caption: "Competição e emoção em cada arranque",
+        },
         caption: "Competição e emoção em cada largada.",
         alt: "Pack de karts em largada no Kartódromo Internacional de Braga",
       },

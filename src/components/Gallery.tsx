@@ -18,6 +18,8 @@ export function Gallery() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {galleryImages.map((image) => {
             const isFeatured = "featured" in image && image.featured;
+            const isStart = image.src === "/images/galeria-x30-largada.png";
+            const { title, caption } = image.galleryPage ?? image;
 
             return (
               <div
@@ -28,7 +30,11 @@ export function Gallery() {
               >
                 <div
                   className={`relative w-full overflow-hidden bg-kib-black ${
-                    isFeatured ? "aspect-[16/9]" : "aspect-[4/3]"
+                    isFeatured
+                      ? "aspect-[16/9]"
+                      : isStart
+                        ? "aspect-[4/3] lg:h-full lg:aspect-auto"
+                        : "aspect-[4/3]"
                   }`}
                 >
                   <Image
@@ -44,8 +50,8 @@ export function Gallery() {
                   />
                   <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
                   <div className="absolute right-0 bottom-0 left-0 p-5">
-                    <p className="text-sm font-bold text-white">{image.title}</p>
-                    <p className="mt-1 text-xs text-kib-muted">{image.caption}</p>
+                    <p className="text-sm font-bold text-white">{title}</p>
+                    <p className="mt-1 text-xs text-kib-muted">{caption}</p>
                   </div>
                   <div className="absolute top-0 right-0 left-0 h-1 bg-kib-red opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>

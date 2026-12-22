@@ -36,7 +36,9 @@ export function PhotoPreview() {
                   className={`relative min-h-0 w-full overflow-hidden bg-kib-dark ${
                     isFeatured
                       ? "aspect-[4/3] md:absolute md:inset-0 md:aspect-auto md:h-full"
-                      : "aspect-[4/3]"
+                      : image.src === "/images/galeria-x30-largada.png"
+                        ? "aspect-[4/3] lg:h-full"
+                        : "aspect-[4/3]"
                   }`}
                 >
                   <Image
