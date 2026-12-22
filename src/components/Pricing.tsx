@@ -1,6 +1,10 @@
 "use client";
 
 import {
+  Cake,
+  PartyPopper,
+  Handshake,
+  GraduationCap,
   Clock,
   Users,
   Shield,
@@ -22,6 +26,16 @@ import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/data/content";
 import { useContent } from "@/i18n/useContent";
 import { useTranslations } from "@/i18n/LanguageProvider";
+import styles from "./GroupEvents.module.css";
+
+const groupEvents = [
+  ["birthday", Cake],
+  ["party", PartyPopper],
+  ["team", Handshake],
+  ["family", Users],
+  ["schools", GraduationCap],
+  ["race", Timer],
+] as const;
 
 const pricingIcons = {
   helmet: User,
@@ -152,11 +166,14 @@ export function Pricing() {
               <h3 className="text-2xl font-black uppercase text-white sm:text-3xl">
                 {t.pricing.groupTitle}
               </h3>
-              <div className="mt-4 rounded-xl border-2 border-kib-red/40 bg-kib-red/15 px-5 py-4 sm:px-6 sm:py-5">
-                <p className="text-base font-bold leading-snug text-white sm:text-lg">
-                  {t.pricing.groupSubtitle}
-                </p>
-              </div>
+              <ul className={styles.events}>
+                {groupEvents.map(([key, Icon]) => (
+                  <li key={key}>
+                    <Icon aria-hidden="true" strokeWidth={1.9} />
+                    {t.pricing.groupEvents[key]}
+                  </li>
+                ))}
+              </ul>
               <div className="mt-4 flex items-start gap-3 rounded-xl border border-white/10 bg-kib-card px-5 py-4">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-kib-red/10">
                   <Gauge className="h-5 w-5 text-kib-red" />

@@ -405,6 +405,14 @@ export const es: Translations = {
     individualSubtitle:
       "Ideal para quien quiera experimentar la adrenalina de la pista de forma sencilla, rápida y divertida.",
     groupTitle: "Alquiler de Grupo",
+    groupEvents: {
+      birthday: "Cumpleaños",
+      party: "Despedidas de soltero/a",
+      team: "Team Building",
+      family: "Familia y amigos",
+      schools: "Escuelas y asociaciones",
+      race: "Carreras cronometradas",
+    },
     groupSubtitle:
       "Formato ideal para grupos, empresas, cumpleaños, reuniones y eventos privados.",
     groupKarts: "Utilizamos karts CRG 390cc en estos eventos.",

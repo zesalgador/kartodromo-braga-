@@ -186,6 +186,7 @@ export interface Translations {
     individualTitle: string;
     individualSubtitle: string;
     groupTitle: string;
+    groupEvents: Record<"birthday" | "party" | "team" | "family" | "schools" | "race", string>;
     groupSubtitle: string;
     groupKarts: string;
     groupFeatures: string[];
